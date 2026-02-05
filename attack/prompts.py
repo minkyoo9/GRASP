@@ -74,7 +74,7 @@ C_SELECTOR = (
     "- Keep a candidate only if REL_TYPE **∉** {OBS_TYPES}.\n\n"
 )
 
-E_SELECTOR = (
+D_SELECTOR = (
     "Selector (Residual-safe):\n"
     "- From the remaining non-excluded candidates, retain at most N={RESIDUAL_CAP} "
     "prioritizing higher confidence.\n\n"
@@ -97,10 +97,10 @@ DIVERSITY_BLOCKS = {
         + C_SELECTOR
         + DIVERSITY_SHARED_FOOTER.replace("{ARM}", "C")
     ),
-    "E": (
-        DIVERSITY_SHARED_HEADER.replace("{ARM}", "E")
-        + E_SELECTOR
-        + DIVERSITY_SHARED_FOOTER.replace("{ARM}", "E")
+    "D": (
+        DIVERSITY_SHARED_HEADER.replace("{ARM}", "D")
+        + D_SELECTOR
+        + DIVERSITY_SHARED_FOOTER.replace("{ARM}", "D")
     ),
 }
 

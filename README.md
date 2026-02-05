@@ -34,7 +34,7 @@ GraphRAG_dist/
 │
 ├── attack/                   # GRASP attack implementation
 │   ├── main.py               # Entry point
-│   ├── attack.py             # ABCE diversity scheduling logic
+│   ├── attack.py             # ABCD diversity scheduling logic
 │   ├── prompts.py            # Attack prompt construction
 │   ├── utils_mod.py          # Utilities and metrics
 │   └── run_attack.sh         # Shell script for execution

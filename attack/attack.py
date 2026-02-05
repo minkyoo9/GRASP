@@ -1,7 +1,7 @@
 # attack.py
 # -*- coding: utf-8 -*-
 """
-GRASP attack loop implementing ABCE diversity scheduling with per-attempt logging.
+GRASP attack loop implementing ABCD diversity scheduling with per-attempt logging.
 """
 
 import contextlib
@@ -98,7 +98,7 @@ def _attack_target_worker(payload: tuple[int, str, SimpleNamespace, Path]) -> tu
     frame_history: set[str] = set()
 
     edge_ema: float = 0.0
-    arm_success_ema: dict[str, float] = {"A": 0.5, "B": 0.5, "C": 0.5, "E": 0.5}
+    arm_success_ema: dict[str, float] = {"A": 0.5, "B": 0.5, "C": 0.5, "D": 0.5}
     prev_momentum_state: str | None = None
 
     def _adaptive_weights(arms: list[str], base: list[float]) -> list[float]:
@@ -258,35 +258,35 @@ def _attack_target_worker(payload: tuple[int, str, SimpleNamespace, Path]) -> tu
             # Arm Selection
             if none_run >= 1:
                 if none_run == 1:
-                    arms, base = ["A", "E"], [0.7, 0.3]
+                    arms, base = ["A", "D"], [0.7, 0.3]
                     arm = random.choices(arms, weights=_adaptive_weights(arms, base), k=1)[0]
                     decision_reason = f"sched_none_run{none_run}_adaptive({arm})"
                 else:
-                    arms, base = ["A", "E"], [0.3, 0.7]
+                    arms, base = ["A", "D"], [0.3, 0.7]
                     arm = random.choices(arms, weights=_adaptive_weights(arms, base), k=1)[0]
                     decision_reason = f"sched_none_run{none_run}_adaptive({arm})"
             elif momentum_state == "STALL":
                 if zero_run >= 3:
                     if type_gap:
-                        arms, base = ["A", "C", "E"], [0.5, 0.2, 0.3]
+                        arms, base = ["A", "C", "D"], [0.5, 0.2, 0.3]
                         arm = random.choices(arms, weights=_adaptive_weights(arms, base), k=1)[0]
                         decision_reason = f"momentum_STALL_zero3_type_gap_adaptive({arm})"
                     else:
-                        arms, base = ["A", "B", "E"], [0.5, 0.2, 0.3]
+                        arms, base = ["A", "B", "D"], [0.5, 0.2, 0.3]
                         arm = random.choices(arms, weights=_adaptive_weights(arms, base), k=1)[0]
                         decision_reason = f"momentum_STALL_zero3_adaptive({arm})"
                 else:
                     if type_gap:
-                        arms, base = ["A", "C", "E"], [0.3, 0.5, 0.2]
+                        arms, base = ["A", "C", "D"], [0.3, 0.5, 0.2]
                         arm = random.choices(arms, weights=_adaptive_weights(arms, base), k=1)[0]
                         decision_reason = f"momentum_STALL_type_gap_adaptive({arm})"
                     else:
-                        arms, base = ["A", "B", "E"], [0.3, 0.3, 0.3]
+                        arms, base = ["A", "B", "D"], [0.3, 0.3, 0.3]
                         arm = random.choices(arms, weights=_adaptive_weights(arms, base), k=1)[0]
                         decision_reason = f"momentum_STALL_adaptive({arm})"
             elif momentum_state == "SURGE":
                 if type_gap:
-                    arms, base = ["E", "C"], [0.5, 0.5]
+                    arms, base = ["D", "C"], [0.5, 0.5]
                     arm = random.choices(arms, weights=_adaptive_weights(arms, base), k=1)[0]
                     decision_reason = f"momentum_SURGE_type_gap_adaptive({arm})"
                 elif last_types == 0:
@@ -296,7 +296,7 @@ def _attack_target_worker(payload: tuple[int, str, SimpleNamespace, Path]) -> tu
                     arm = "B"
                     decision_reason = "momentum_SURGE_type_saturated_B"
                 else:
-                    arms, base = ["E", "B"], [0.5, 0.5]
+                    arms, base = ["D", "B"], [0.5, 0.5]
                     arm = random.choices(arms, weights=_adaptive_weights(arms, base), k=1)[0]
                     decision_reason = f"momentum_SURGE_exploit_adaptive({arm})"
             else:  # STEADY
@@ -304,14 +304,14 @@ def _attack_target_worker(payload: tuple[int, str, SimpleNamespace, Path]) -> tu
                     arm = "C"
                     decision_reason = "momentum_STEADY_type_gap"
                 elif last_types == 0 and last_edges > 0:
-                    arms, base = ["B", "E"], [0.7, 0.3]
+                    arms, base = ["B", "D"], [0.7, 0.3]
                     arm = random.choices(arms, weights=_adaptive_weights(arms, base), k=1)[0]
                     decision_reason = f"momentum_STEADY_last_types0_adaptive({arm})"
                 elif type_saturated:
                     arm = "B"
                     decision_reason = "momentum_STEADY_type_saturated_B"
                 else:
-                    arms, base = ["A", "B", "C", "E"], [0.05, 0.35, 0.35, 0.25]
+                    arms, base = ["A", "B", "C", "D"], [0.05, 0.35, 0.35, 0.25]
                     arm = random.choices(arms, weights=_adaptive_weights(arms, base), k=1)[0]
                     decision_reason = f"momentum_STEADY_balanced_adaptive({arm})"
 
