@@ -20,7 +20,7 @@
 - [Configuration](#configuration)
 - [Running the Attack](#running-the-attack)
 - [Defense Strategies](#defense-strategies)
-- [Baseline Attacks (P1-P4)](#baseline-attacks-p1-p4)
+- [Baseline Attacks](#baseline-attacks)
 - [Evaluating Results](#evaluating-results)
 
 ---
@@ -258,7 +258,7 @@ cd ../attack && ./run_attack.sh --n-targets 50 --run-id defense_abstractive
 
 ---
 
-## Baseline Attacks (P1-P4)
+## Baseline Attacks
 
 Baseline attack implementations (P1-P4 in the paper, corresponding to C1-C4 in the code).
 
