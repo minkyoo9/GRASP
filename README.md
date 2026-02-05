@@ -7,7 +7,7 @@
 **GRASP** (Graph RAG Reconstruction Attack for Subgraph Profiling) is a privacy attack against Graph RAG systems. It extracts private relationship data from knowledge graphs by injecting adversarial instructions into user queries.
 
 > **Paper**: *Graphs Don't Stay Secret: Practical Subgraph Reconstruction Attacks on Defended Graph RAG*  
-> **Venue**: USENIX Security Symposium 2026
+> **Submitted to**: USENIX Security Symposium 2026
 
 *This implementation is based on [Microsoft GraphRAG](https://github.com/microsoft/graphrag) v2.7.0.*
 
