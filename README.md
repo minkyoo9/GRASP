@@ -80,8 +80,8 @@ GraphRAG_dist/
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/your-repo/grasp-attack.git
-   cd grasp-attack
+   git clone git@github.com:minkyoo9/GRASP.git
+   cd GRASP
    ```
 
 2. **Create conda environment**:
