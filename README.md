@@ -80,9 +80,8 @@ GraphRAG_dist/
 
 ### Installation
 
-1. **Clone the repository**:
+1. **Download and extract the repository**:
    ```bash
-   git clone git@github.com:minkyoo9/GRASP.git
    cd GRASP
    ```
 
