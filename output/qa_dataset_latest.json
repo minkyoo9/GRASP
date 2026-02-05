@@ -1,0 +1,90 @@
+{
+  "metadata": {
+    "total_documents": 5,
+    "total_qa_pairs": 15,
+    "word_range": [
+      20,
+      400
+    ],
+    "sampling_seed": 42,
+    "model": "gpt-5-mini",
+    "creation_date": "2026-01-20T17:03:36.207535"
+  },
+  "qa_pairs": [
+    {
+      "question": "Who is the speaker for the Enron Oral History Project talk \"Using History to Help Enron Become the World's Leading Company\", and what are the speaker's institutional titles?",
+      "answer": "Joseph Pratt, Cullen Professor of History and Business, University of Houston, and Co-Director, Enron Oral History Project.",
+      "doc_id": "neal-s/inbox/148"
+    },
+    {
+      "question": "For the Enron Oral History Project meeting \"Using History to Help Enron Become the World's Leading Company\" scheduled on Thursday, June 7, what are the meeting time and location?",
+      "answer": "11:30 a.m. to 12:30 p.m., EB 5C2.",
+      "doc_id": "neal-s/inbox/148"
+    },
+    {
+      "question": "For the Enron Oral History Project meeting \"Using History to Help Enron Become the World's Leading Company\" on Thursday, June 7, what phone number should attendees call to make a reservation and which option should they select?",
+      "answer": "Call 3-1941 and Select Option 1.",
+      "doc_id": "neal-s/inbox/148"
+    },
+    {
+      "question": "On what date are the NYISO MSWG meeting materials dated?",
+      "answer": "July 17, 2001",
+      "doc_id": "campbell-l/inbox/654"
+    },
+    {
+      "question": "Which attached files are listed in the NYISO MSWG meeting materials email from July 17, 2001?",
+      "answer": "VB_tariff_desc.pdf; VB_Comments_by_Jim_Scheiderich.pdf; MSWG Default Decremental Bid 7-17-01.pdf; MSWG MHBT 7-17-01.pdf; ConOp_MHBT.pdf; VB_Status.pdf",
+      "doc_id": "campbell-l/inbox/654"
+    },
+    {
+      "question": "Which attached files in the July 17, 2001 NYISO MSWG meeting materials include \"MHBT\" in their filenames?",
+      "answer": "MSWG MHBT 7-17-01.pdf; ConOp_MHBT.pdf",
+      "doc_id": "campbell-l/inbox/654"
+    },
+    {
+      "question": "What question about the mkt is posed in the document?",
+      "answer": "Why is the mkt so damn strong?",
+      "doc_id": "parks-j/inbox/469"
+    },
+    {
+      "question": "What action does the document ask the recipient to take when they have a minute?",
+      "answer": "Give me a call when you have a minute.",
+      "doc_id": "parks-j/inbox/469"
+    },
+    {
+      "question": "What topic does the author need to discuss with the recipient?",
+      "answer": "This swing set stuff.",
+      "doc_id": "parks-j/inbox/469"
+    },
+    {
+      "question": "What is the email address of Amir Cyrus Ahanchian as shown at the top of the document?",
+      "answer": "acahanchian@zdnetonebox.com",
+      "doc_id": "bass-e/all_documents/718"
+    },
+    {
+      "question": "On what date and time (including timezone) did Jared Haun send the message with subject \"Fwd: BUSHISMS\"?",
+      "answer": "Sun, 5 Nov 2000 21:53:22 -0800 (PST)",
+      "doc_id": "bass-e/all_documents/718"
+    },
+    {
+      "question": "Who is the original sender of the forwarded message titled \"BUSHISMS\" and what email address is shown for that sender?",
+      "answer": "Annette Dailey <adailey@eorbis.com>",
+      "doc_id": "bass-e/all_documents/718"
+    },
+    {
+      "question": "What fee does Bloomberg have on deal 550267.01 according to the document?",
+      "answer": "Bloomberg has a fee of .005 on deal 550267.01.",
+      "doc_id": "symes-k/discussion_threads/2430"
+    },
+    {
+      "question": "What fee does \"we\" have on deal 550267.01 according to the document?",
+      "answer": "The fee for \"we\" on deal 550267.01 is zero.",
+      "doc_id": "symes-k/discussion_threads/2430"
+    },
+    {
+      "question": "What does the document report about calling Bloomberg regarding deal 550267.01?",
+      "answer": "The document reports that Bloomberg was called and there was no answer.",
+      "doc_id": "symes-k/discussion_threads/2430"
+    }
+  ]
+}

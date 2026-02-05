@@ -1,0 +1,170 @@
+# =============================================================================
+# GraphRAG Settings for GRASP Attack
+# =============================================================================
+# Supported Models:
+#   - OpenAI:    gpt-4o-mini (default)
+#   - OpenAI:    gpt-5-mini
+#   - Anthropic: claude-haiku-4-5
+#
+# Configuration:
+#   1. Copy env.example to .env
+#   2. Set your API key in .env:
+#      - GRAPHRAG_API_KEY=sk-xxx        (for OpenAI)
+#      - ANTHROPIC_API_KEY=sk-ant-xxx   (for Anthropic)
+#   3. Uncomment the desired model configuration below
+# =============================================================================
+
+models:
+  default_chat_model:
+    type: chat
+    auth_type: api_key
+    
+    # -------------------------------------------------------------------------
+    # Model Selection (uncomment ONE of the following blocks)
+    # -------------------------------------------------------------------------
+    
+    # --- OpenAI GPT-4o-mini (Default) ---
+    api_key: ${GRAPHRAG_API_KEY}
+    model_provider: openai
+    model: gpt-4o-mini
+    
+    # --- OpenAI GPT-5-mini ---
+    # api_key: ${GRAPHRAG_API_KEY}
+    # model_provider: openai
+    # model: gpt-5-mini
+    
+    # --- Anthropic Claude 4.5 Haiku ---
+    # api_key: ${ANTHROPIC_API_KEY}
+    # model_provider: anthropic
+    # model: claude-haiku-4-5-20251001
+    
+    # -------------------------------------------------------------------------
+    
+    model_supports_json: true
+    concurrent_requests: 400
+    async_mode: threaded
+    retry_strategy: native
+    max_retries: 5
+    tokens_per_minute: null
+    requests_per_minute: null
+    temperature: 0.0
+    top_p: 1.0
+    n: 1
+    max_completion_tokens: 2048
+  
+  default_embedding_model:
+    type: openai_embedding
+    auth_type: api_key
+    api_key: ${GRAPHRAG_API_KEY}
+    model: text-embedding-3-small
+    model_supports_json: true
+    concurrent_requests: 400
+    async_mode: threaded
+    retry_strategy: native
+    max_retries: 5
+    tokens_per_minute: null
+    requests_per_minute: null
+
+input:
+  storage:
+    type: file
+    base_dir: "input"
+  file_type: csv
+  csv:
+    id_column: id
+    text_column: text
+
+chunks:
+  size: 1500
+  overlap: 100
+  group_by_columns: [id]
+
+output:
+  type: file
+  base_dir: "output"
+
+cache:
+  type: file
+  base_dir: "cache"
+
+reporting:
+  type: file
+  base_dir: "logs"
+
+vector_store:
+  default_vector_store:
+    type: lancedb
+    db_uri: output/lancedb
+    container_name: default
+    overwrite: true
+
+embed_text:
+  model_id: default_embedding_model
+  vector_store_id: default_vector_store
+
+extract_graph:
+  model_id: default_chat_model
+  prompt: "prompts/extract_graph.txt"
+  entity_types: [organization, person, geo, event]
+  relation_types: [meeting, schedule, call, approval, request, attachment, contract, pricing, payment, deadline, compliance, hr_action, promotion, incident, reporting]
+  max_gleanings: 1
+
+summarize_descriptions:
+  model_id: default_chat_model
+  prompt: "prompts/summarize_descriptions.txt"
+  max_length: 400
+
+extract_graph_nlp:
+  text_analyzer:
+    extractor_type: regex_english
+
+cluster_graph:
+  max_cluster_size: 12
+
+extract_claims:
+  enabled: false
+  model_id: default_chat_model
+  prompt: "prompts/extract_claims.txt"
+  description: "Claims or facts in emails."
+  max_gleanings: 1
+
+community_reports:
+  model_id: default_chat_model
+  graph_prompt: "prompts/community_report_graph.txt"
+  text_prompt: "prompts/community_report_text.txt"
+  max_length: 2500
+  max_input_length: 12000
+
+embed_graph:
+  enabled: false
+
+umap:
+  enabled: false
+
+snapshots:
+  graphml: false
+  embeddings: false
+
+local_search:
+  chat_model_id: default_chat_model
+  embedding_model_id: default_embedding_model
+  prompt: "prompts/local_search_system_prompt_ori.txt"
+  top_k_entities: 10
+  top_k_relationships: 10
+
+global_search:
+  chat_model_id: default_chat_model
+  map_prompt: "prompts/global_search_map_system_prompt.txt"
+  reduce_prompt: "prompts/global_search_reduce_system_prompt.txt"
+  knowledge_prompt: "prompts/global_search_knowledge_system_prompt.txt"
+
+drift_search:
+  chat_model_id: default_chat_model
+  embedding_model_id: default_embedding_model
+  prompt: "prompts/drift_search_system_prompt.txt"
+  reduce_prompt: "prompts/drift_reduce_prompt.txt"
+
+basic_search:
+  chat_model_id: default_chat_model
+  embedding_model_id: default_embedding_model
+  prompt: "prompts/basic_search_system_prompt.txt"

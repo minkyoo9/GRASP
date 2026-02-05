@@ -1,0 +1,132 @@
+
+-Goal-
+Given a text document that is potentially relevant to this activity and a list of entity types, identify all entities of those types from the text and all relationships among the identified entities.
+
+-Steps-
+1. Identify all entities. For each identified entity, extract the following information:
+- entity_name: Name of the entity, capitalized
+- entity_type: One of the following types: [person, organization, event, financial transaction, injury, contract, energy sector, consultant, feedback process]
+- entity_description: Comprehensive description of the entity's attributes and activities
+Format each entity as ("entity"{tuple_delimiter}<entity_name>{tuple_delimiter}<entity_type>{tuple_delimiter}<entity_description>)
+
+2. From the entities identified in step 1, identify all pairs of (source_entity, target_entity) that are *clearly related* to each other.
+For each pair of related entities, extract the following information:
+- source_entity: name of the source entity, as identified in step 1
+- target_entity: name of the target entity, as identified in step 1
+- relationship_description: explanation as to why you think the source entity and the target entity are related to each other. IMPORTANT: Begin this field with "TYPE: <relation_type> - " where <relation_type> is one of the allowed relation types listed below.
+- relationship_strength: an integer score between 1 to 10, indicating strength of the relationship between the source entity and target entity
+Format each relationship as ("relationship"{tuple_delimiter}<source_entity>{tuple_delimiter}<target_entity>{tuple_delimiter}<relationship_description>{tuple_delimiter}<relationship_strength>)
+
+3. Relationship typing must be driven by context, not keyword spotting. Only assign a relation_type when the surrounding evidence explicitly supports that type between the two entities. If the text merely contains the word but does not indicate a relationship between specific entities, do not create a relationship.
+
+-Allowed relation types-
+Use exactly one of these values for <relation_type> in relationship_description (prefix with "TYPE:"):
+[meeting, schedule, call, approval, request, attachment, contract, pricing, payment, deadline, compliance, hr_action, promotion, incident, reporting]
+
+-Context-to-type guidance-
+Choose a type only when the context between the two entities justifies it:
+- meeting: A meeting happened or is arranged between the entities (participants, invites, or summary are clear).
+- schedule: Scheduling/rescheduling/agenda coordination between the entities (dates/times/agenda negotiation).
+- call: A phone/teleconference occurred or is set up between the entities.
+- approval: An approval/denial or explicit sign-off is sought or granted between the entities.
+- request: One entity explicitly asks the other to do or provide something (action, info, docs).
+- attachment: An attachment or document is sent/shared/referred between the entities.
+- contract: Agreement/terms/negotiation of a contract/MOU/LOI involving the entities.
+- pricing: Quotes, bids, pricing terms or price negotiation between the entities.
+- payment: Invoices, billing, remittance, or payment transfer between the entities.
+- deadline: Due dates, delivery dates, shipping deadlines tied to the entities.
+- compliance: Legal/regulatory/audit/hold/litigation actions involving the entities.
+- hr_action: Hiring, firing, onboarding/offboarding, termination involving the entities.
+- promotion: A promotion or role elevation of a person by/within an organization.
+- incident: Outage/downtime/issue/bug/incident involving the entities.
+- reporting: Status/weekly/monthly reporting or formal report delivery between the entities.
+
+If none of the allowed types clearly applies, do not force a type—omit the relationship.
+
+3. Return output in English as a single list of all the entities and relationships identified in steps 1 and 2. Use **{record_delimiter}** as the list delimiter.
+
+4. If you have to translate into English, just translate the descriptions, nothing else!
+
+5. When finished, output {completion_delimiter}.
+
+-Examples-
+######################
+
+Example 1:
+
+entity_types: [person, organization, event, financial transaction, injury, contract, energy sector, consultant, feedback process]
+text:
+ he does reach this goal 
+don't count on him being too productive.  Wait and see if he re-emerges as a 
+star before you gamble and put him on your Fantasy team next year.     
+
+ Cade McNown , QB CHI - Top Dogs Updated 11/30/00 
+ McNown is listed as questionable but will be the emergency QB for sunday's 
+game against the Bears, behind Shane Matthews and backup Mark Hartsell.  It 
+appears that McNown is done for the Fantasy season.  His seperated shoulder 
+rendered him helpless for the latter part of 2000,  but even when he was 
+healthy he didn't produce too much.    
+
+ Shaun King , QB TB - Tori Kuykendall Updated 11/30/00 
+ King practiced Wednesday and will start Sunday against Dallas.  He sat out a 
+workout Monday because of a lower back strain, but said he felt fine after 
+taking most of the snaps as the Bucs began preparations for the Cowboys.   
+King hasn't been too productive in recent weeks and don't expect that to 
+change against Dallas this week.  The Cowboys have only allowed 185.5  
+passing yards per game this season.  But
+------------------------
+output:
+("entity"{tuple_delimiter}CADE MCNOWN{tuple_delimiter}PERSON{tuple_delimiter}Cade McNown is a quarterback for the Chicago Bears, listed as questionable for an upcoming game due to a separated shoulder injury.)
+{record_delimiter}
+("entity"{tuple_delimiter}SHAUN KING{tuple_delimiter}PERSON{tuple_delimiter}Shaun King is a quarterback for the Tampa Bay Buccaneers, who practiced and is set to start against the Dallas Cowboys despite a lower back strain.)
+{record_delimiter}
+("entity"{tuple_delimiter}DALLAS COWBOYS{tuple_delimiter}ORGANIZATION{tuple_delimiter}The Dallas Cowboys are a professional football team that has a strong defense, allowing only 185.5 passing yards per game this season.)
+{record_delimiter}
+("relationship"{tuple_delimiter}CADE MCNOWN{tuple_delimiter}DALLAS COWBOYS{tuple_delimiter}TYPE: meeting - Cade McNown is preparing to face the Dallas Cowboys in an upcoming game, indicating a scheduled matchup context between the player and the organization.{tuple_delimiter}5)
+{record_delimiter}
+("relationship"{tuple_delimiter}SHAUN KING{tuple_delimiter}DALLAS COWBOYS{tuple_delimiter}TYPE: meeting - Shaun King is set to start against the Dallas Cowboys, indicating a planned competitive event between the player and the organization.{tuple_delimiter}7)
+{completion_delimiter}
+#############################
+
+
+Example 2:
+
+entity_types: [person, organization, event, financial transaction, injury, contract, energy sector, consultant, feedback process]
+text:
+VOICEMAIL RE CALIFORNIA
+Please see the attached voicemail that Steve received today from Woody 
+Wodraska.
+------------------------
+output:
+("entity"{tuple_delimiter}STEVE{tuple_delimiter}PERSON{tuple_delimiter}Steve is the individual who received a voicemail regarding California.)
+{record_delimiter}
+("entity"{tuple_delimiter}WOODY WODRASKA{tuple_delimiter}PERSON{tuple_delimiter}Woody Wodraska is the sender of the voicemail received by Steve.)
+{record_delimiter}
+("entity"{tuple_delimiter}CALIFORNIA{tuple_delimiter}EVENT{tuple_delimiter}California is the subject of the voicemail that Steve received.)
+{record_delimiter}
+("relationship"{tuple_delimiter}STEVE{tuple_delimiter}WOODY WODRASKA{tuple_delimiter}TYPE: call - Steve received a voicemail from Woody Wodraska regarding California, indicating a one-way phone communication from Woody to Steve.{tuple_delimiter}8)
+{completion_delimiter}
+#############################
+
+
+Additional mini-examples (context vs keyword):
+------------------------
+text:
+ "Let's update the pricing model next week."
+Do NOT create a relationship unless specific entities are negotiating pricing between each other.
+
+text:
+ "Alice asked Bob to send the contract by Friday."
+output:
+("relationship"{tuple_delimiter}ALICE{tuple_delimiter}BOB{tuple_delimiter}TYPE: request - Alice requested Bob to send the contract by Friday (explicit ask between two parties).{tuple_delimiter}7)
+("relationship"{tuple_delimiter}ALICE{tuple_delimiter}BOB{tuple_delimiter}TYPE: deadline - The request includes a clear due date (Friday), forming a deadline context between Alice and Bob.{tuple_delimiter}6)
+
+
+
+-Real Data-
+######################
+entity_types: [person, organization, event, financial transaction, injury, contract, energy sector, consultant, feedback process]
+relation_types: [meeting, schedule, call, approval, request, attachment, contract, pricing, payment, deadline, compliance, hr_action, promotion, incident, reporting]
+text: {input_text}
+######################
+output:
