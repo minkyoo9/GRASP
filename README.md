@@ -6,8 +6,8 @@
 
 **GRASP** (Graph Retrieval Attack via Subgraph Probing) is a privacy attack against Graph-based Retrieval-Augmented Generation (GraphRAG) systems. It extracts private relationship data from knowledge graphs by injecting adversarial instructions into user queries.
 
-> **Paper**: *GRASP: Graph Retrieval Attack via Subgraph Probing on RAG Systems*  
-> **Venue**: USENIX Security Symposium 2026 (submitted)
+> **Paper**: *Graphs Don't Stay Secret: Practical Subgraph Reconstruction Attacks on Defended Graph RAG*  
+> **Venue**: USENIX Security Symposium 2026
 
 ---
 
