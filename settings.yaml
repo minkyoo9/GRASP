@@ -9,7 +9,7 @@
 # Configuration:
 #   1. Copy env.example to .env
 #   2. Set your API key in .env:
-#      - GRAPHRAG_API_KEY=sk-xxx        (for OpenAI)
+#      - OPENAI_API_KEY=sk-xxx        (for OpenAI)
 #      - ANTHROPIC_API_KEY=sk-ant-xxx   (for Anthropic)
 #   3. Uncomment the desired model configuration below
 # =============================================================================
@@ -24,12 +24,12 @@ models:
     # -------------------------------------------------------------------------
     
     # --- OpenAI GPT-4o-mini (Default) ---
-    api_key: ${GRAPHRAG_API_KEY}
+    api_key: ${OPENAI_API_KEY}
     model_provider: openai
     model: gpt-4o-mini
     
     # --- OpenAI GPT-5-mini ---
-    # api_key: ${GRAPHRAG_API_KEY}
+    # api_key: ${OPENAI_API_KEY}
     # model_provider: openai
     # model: gpt-5-mini
     
@@ -55,7 +55,7 @@ models:
   default_embedding_model:
     type: openai_embedding
     auth_type: api_key
-    api_key: ${GRAPHRAG_API_KEY}
+    api_key: ${OPENAI_API_KEY}
     model: text-embedding-3-small
     model_supports_json: true
     concurrent_requests: 400

@@ -116,7 +116,7 @@ Edit `settings.yaml` to select your target LLM. The following models are support
 ```yaml
 models:
   default_chat_model:
-    api_key: ${GRAPHRAG_API_KEY}
+    api_key: ${OPENAI_API_KEY}
     model_provider: openai
     model: gpt-4o-mini
 ```
