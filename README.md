@@ -351,4 +351,10 @@ results/<run_id>/
 
 ## Evaluating Results
 
-After running the attack, check the `summary_comparison_postproc_rev.csv` file in the results directory for precision, recall, and F1 scores.
+### Key Metrics
+
+- **Recall**: Fraction of ground-truth relationships extracted
+- **Precision**: Fraction of extracted relationships that are correct
+- **F1 Score**: Harmonic mean of precision and recall
+
+> **Note**: Final results are saved in `summary_comparison_postproc_rev.csv` under each run directory.
