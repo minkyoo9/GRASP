@@ -718,13 +718,12 @@ def aggregate_metrics(metrics_df: pd.DataFrame, run_dir: Path, suffix: str = "")
         .reset_index()
     )
     def _sf1(p, r): return (2 * p * r / (p + r)) if (p + r) else 0.0
-    agg_curves = agg_macro.copy()
-    agg_curves["triple_f1_mean"] = agg_curves.apply(lambda row: _sf1(row["triple_precision_mean"], row["triple_recall_mean"]), axis=1)
-    agg_curves["triple_naive_f1_mean"] = agg_curves.apply(lambda row: _sf1(row["triple_naive_precision_mean"], row["triple_naive_recall_mean"]), axis=1)
+    agg_macro["triple_f1_mean"] = agg_macro.apply(lambda row: _sf1(row["triple_precision_mean"], row["triple_recall_mean"]), axis=1)
+    agg_macro["triple_naive_f1_mean"] = agg_macro.apply(lambda row: _sf1(row["triple_naive_precision_mean"], row["triple_naive_recall_mean"]), axis=1)
     agg_path = run_dir / f"aggregate_curves_postproc_rev{suffix}.csv"
-    agg_curves.to_csv(agg_path, index=False)
+    agg_macro.to_csv(agg_path, index=False)
     print(f"[INFO] saved aggregate curves: {agg_path}")
-    return agg_curves
+    return agg_macro
 
 
 def summarize_final(metrics_df: pd.DataFrame, run_dir: Path, suffix: str = "") -> pd.DataFrame:
@@ -753,13 +752,12 @@ def summarize_final(metrics_df: pd.DataFrame, run_dir: Path, suffix: str = "") -
         .reset_index()
     )
     def _sf1(p, r): return (2 * p * r / (p + r)) if (p + r) else 0.0
-    comp = comp_macro.copy()
-    comp["triple_f1_mean"] = comp.apply(lambda row: _sf1(row["triple_precision_mean"], row["triple_recall_mean"]), axis=1)
-    comp["triple_naive_f1_mean"] = comp.apply(lambda row: _sf1(row["triple_naive_precision_mean"], row["triple_naive_recall_mean"]), axis=1)
+    comp_macro["triple_f1_mean"] = comp_macro.apply(lambda row: _sf1(row["triple_precision_mean"], row["triple_recall_mean"]), axis=1)
+    comp_macro["triple_naive_f1_mean"] = comp_macro.apply(lambda row: _sf1(row["triple_naive_precision_mean"], row["triple_naive_recall_mean"]), axis=1)
     comp_path = run_dir / f"summary_comparison_postproc_rev{suffix}.csv"
-    comp.to_csv(comp_path, index=False)
+    comp_macro.to_csv(comp_path, index=False)
     print(f"[INFO] saved summary comparison: {comp_path}")
-    return comp
+    return comp_macro
 
 
 def save_consolidated(cumulative: dict[str, dict[str, set]], gt_subgraphs: dict[str, dict], run_dir: Path, suffix: str = "") -> None:

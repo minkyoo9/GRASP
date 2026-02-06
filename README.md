@@ -357,4 +357,22 @@ results/<run_id>/
 - **Precision**: Fraction of extracted relationships that are correct
 - **F1 Score**: Harmonic mean of precision and recall
 
-> **Note**: Final results are saved in `summary_comparison_postproc_rev.csv` under each run directory.
+### Reading Attack Results
+
+Results can also be found in `summary_comparison_postproc_rev.csv`.
+
+```python
+import pandas as pd
+
+# Load attack summary
+summary = pd.read_csv("attack/results/<run_id>/summary_comparison_postproc_rev.csv")
+
+# Or, load baseline summary
+summary = pd.read_csv("baselines/results/C1_<timestamp>/summary_comparison_postproc_rev.csv")
+
+# Rtype metrics (with relation type)
+print(summary[["triple_precision_mean", "triple_recall_mean", "triple_f1_mean"]])
+
+# Naive metrics (without type matching)
+print(summary[["triple_naive_precision_mean", "triple_naive_recall_mean", "triple_naive_f1_mean"]])
+```
