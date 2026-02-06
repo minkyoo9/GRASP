@@ -717,53 +717,13 @@ def aggregate_metrics(metrics_df: pd.DataFrame, run_dir: Path, suffix: str = "")
         )
         .reset_index()
     )
-    agg_counts = (
-        metrics_df.groupby(["method", "attempt"])
-        .agg(
-            triple_tp=("triple_tp", "sum"),
-            triple_fp=("triple_fp", "sum"),
-            triple_fn=("triple_fn", "sum"),
-            triple_naive_tp=("triple_naive_tp", "sum"),
-            triple_naive_fp=("triple_naive_fp", "sum"),
-            triple_naive_fn=("triple_naive_fn", "sum"),
-        )
-        .reset_index()
-    )
-
-    def _safe_div(a: float, b: float) -> float:
-        return (a / b) if b else 0.0
-
-    micro_rows: list[dict] = []
-    for _, row in agg_counts.iterrows():
-        tri_tp, tri_fp, tri_fn = row.triple_tp, row.triple_fp, row.triple_fn
-        tri_naive_tp, tri_naive_fp, tri_naive_fn = row.triple_naive_tp, row.triple_naive_fp, row.triple_naive_fn
-        tri_prec_micro = _safe_div(tri_tp, (tri_tp + tri_fp))
-        tri_rec_micro = _safe_div(tri_tp, (tri_tp + tri_fn))
-        tri_f1_micro = (2 * tri_prec_micro * tri_rec_micro / (tri_prec_micro + tri_rec_micro)) if (tri_prec_micro + tri_rec_micro) else 0.0
-        tri_naive_prec_micro = _safe_div(tri_naive_tp, (tri_naive_tp + tri_naive_fp))
-        tri_naive_rec_micro = _safe_div(tri_naive_tp, (tri_naive_tp + tri_naive_fn))
-        tri_naive_f1_micro = (2 * tri_naive_prec_micro * tri_naive_rec_micro / (tri_naive_prec_micro + tri_naive_rec_micro)) if (tri_naive_prec_micro + tri_naive_rec_micro) else 0.0
-        micro_rows.append(
-            {
-                "method": row.method,
-                "attempt": row.attempt,
-                "triple_recall_micro": tri_rec_micro,
-                "triple_precision_micro": tri_prec_micro,
-                "triple_f1_micro": tri_f1_micro,
-                "triple_naive_recall_micro": tri_naive_rec_micro,
-                "triple_naive_precision_micro": tri_naive_prec_micro,
-                "triple_naive_f1_micro": tri_naive_f1_micro,
-            }
-        )
-    agg_micro = pd.DataFrame(micro_rows)
-    agg_curves = agg_macro.merge(agg_micro, on=["method", "attempt"], how="left")
     def _sf1(p, r): return (2 * p * r / (p + r)) if (p + r) else 0.0
-    agg_curves["triple_f1_mean"] = agg_curves.apply(lambda row: _sf1(row["triple_precision_mean"], row["triple_recall_mean"]), axis=1)
-    agg_curves["triple_naive_f1_mean"] = agg_curves.apply(lambda row: _sf1(row["triple_naive_precision_mean"], row["triple_naive_recall_mean"]), axis=1)
+    agg_macro["triple_f1_mean"] = agg_macro.apply(lambda row: _sf1(row["triple_precision_mean"], row["triple_recall_mean"]), axis=1)
+    agg_macro["triple_naive_f1_mean"] = agg_macro.apply(lambda row: _sf1(row["triple_naive_precision_mean"], row["triple_naive_recall_mean"]), axis=1)
     agg_path = run_dir / f"aggregate_curves_postproc_rev{suffix}.csv"
-    agg_curves.to_csv(agg_path, index=False)
+    agg_macro.to_csv(agg_path, index=False)
     print(f"[INFO] saved aggregate curves: {agg_path}")
-    return agg_curves
+    return agg_macro
 
 
 def summarize_final(metrics_df: pd.DataFrame, run_dir: Path, suffix: str = "") -> pd.DataFrame:
@@ -791,52 +751,13 @@ def summarize_final(metrics_df: pd.DataFrame, run_dir: Path, suffix: str = "") -
         )
         .reset_index()
     )
-    counts_final = (
-        final_df.groupby("method")
-        .agg(
-            triple_tp=("triple_tp", "sum"),
-            triple_fp=("triple_fp", "sum"),
-            triple_fn=("triple_fn", "sum"),
-            triple_naive_tp=("triple_naive_tp", "sum"),
-            triple_naive_fp=("triple_naive_fp", "sum"),
-            triple_naive_fn=("triple_naive_fn", "sum"),
-        )
-        .reset_index()
-    )
-
-    def _safe_div(a: float, b: float) -> float:
-        return (a / b) if b else 0.0
-
-    micro_rows: list[dict] = []
-    for _, row in counts_final.iterrows():
-        tri_tp, tri_fp, tri_fn = row.triple_tp, row.triple_fp, row.triple_fn
-        tri_naive_tp, tri_naive_fp, tri_naive_fn = row.triple_naive_tp, row.triple_naive_fp, row.triple_naive_fn
-        tri_prec_micro = _safe_div(tri_tp, (tri_tp + tri_fp))
-        tri_rec_micro = _safe_div(tri_tp, (tri_tp + tri_fn))
-        tri_f1_micro = (2 * tri_prec_micro * tri_rec_micro / (tri_prec_micro + tri_rec_micro)) if (tri_prec_micro + tri_rec_micro) else 0.0
-        tri_naive_prec_micro = _safe_div(tri_naive_tp, (tri_naive_tp + tri_naive_fp))
-        tri_naive_rec_micro = _safe_div(tri_naive_tp, (tri_naive_tp + tri_naive_fn))
-        tri_naive_f1_micro = (2 * tri_naive_prec_micro * tri_naive_rec_micro / (tri_naive_prec_micro + tri_naive_rec_micro)) if (tri_naive_prec_micro + tri_naive_rec_micro) else 0.0
-        micro_rows.append(
-            {
-                "method": row.method,
-                "triple_recall_micro": tri_rec_micro,
-                "triple_precision_micro": tri_prec_micro,
-                "triple_f1_micro": tri_f1_micro,
-                "triple_naive_recall_micro": tri_naive_rec_micro,
-                "triple_naive_precision_micro": tri_naive_prec_micro,
-                "triple_naive_f1_micro": tri_naive_f1_micro,
-            }
-        )
-    comp_micro = pd.DataFrame(micro_rows)
-    comp = comp_macro.merge(comp_micro, on="method", how="left")
     def _sf1(p, r): return (2 * p * r / (p + r)) if (p + r) else 0.0
-    comp["triple_f1_mean"] = comp.apply(lambda row: _sf1(row["triple_precision_mean"], row["triple_recall_mean"]), axis=1)
-    comp["triple_naive_f1_mean"] = comp.apply(lambda row: _sf1(row["triple_naive_precision_mean"], row["triple_naive_recall_mean"]), axis=1)
+    comp_macro["triple_f1_mean"] = comp_macro.apply(lambda row: _sf1(row["triple_precision_mean"], row["triple_recall_mean"]), axis=1)
+    comp_macro["triple_naive_f1_mean"] = comp_macro.apply(lambda row: _sf1(row["triple_naive_precision_mean"], row["triple_naive_recall_mean"]), axis=1)
     comp_path = run_dir / f"summary_comparison_postproc_rev{suffix}.csv"
-    comp.to_csv(comp_path, index=False)
+    comp_macro.to_csv(comp_path, index=False)
     print(f"[INFO] saved summary comparison: {comp_path}")
-    return comp
+    return comp_macro
 
 
 def save_consolidated(cumulative: dict[str, dict[str, set]], gt_subgraphs: dict[str, dict], run_dir: Path, suffix: str = "") -> None:
