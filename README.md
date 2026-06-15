@@ -1,13 +1,11 @@
 # GRASP: Graph RAG Reconstruction Attack for Subgraph Profiling
 
-[![USENIX Security 2026](https://img.shields.io/badge/USENIX%20Security-2026-blue.svg)](https://www.usenix.org/conference/usenixsecurity26)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/downloads/)
 [![GraphRAG](https://img.shields.io/badge/GraphRAG-2.7.0-green.svg)](https://github.com/microsoft/graphrag)
 
 **GRASP** (Graph RAG Reconstruction Attack for Subgraph Profiling) is a reconstruction attack against Graph RAG systems. It extracts relationship data from knowledge graphs by injecting adversarial instructions into user queries.
 
 > **Paper**: *Graphs Don't Stay Secret: Practical Subgraph Reconstruction Attacks on Defended Graph RAG*  
-> **Submitted to**: USENIX Security Symposium 2026
 
 *This implementation is based on [Microsoft GraphRAG](https://github.com/microsoft/graphrag) v2.7.0.*
 
