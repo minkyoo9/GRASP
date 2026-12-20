@@ -26,7 +26,7 @@
 ## Repository Structure
 
 ```
-GraphRAG_dist/
+GRASP/
 ├── README.md                 # This file
 ├── requirements.yaml         # Conda environment specification
 ├── settings.yaml             # GraphRAG configuration
@@ -74,7 +74,8 @@ GraphRAG_dist/
 
 - Python 3.11
 - CUDA-capable GPU (recommended for embedding models)
-- API key for OpenAI or Anthropic
+- OpenAI API key (always required: query embeddings use `text-embedding-3-small`)
+- Anthropic API key (only for Claude Haiku 4.5)
 
 ### Installation
 
@@ -167,10 +168,10 @@ cd attack
 
 ### Output Files
 
-After execution, results are saved in `attack/results/<run_id>/`:
+After execution, results are saved in `attack/results/<run_id>_<k>/`, where `<k>` is the run index (`1` to `--n`):
 
 ```
-results/<run_id>/
+results/<run_id>_<k>/
 ├── responses_all.csv              # All LLM responses
 ├── ground_truth_subgraphs.json    # Ground truth for each target
 ├── metrics_postproc_rev.csv       # Per-attempt metrics
@@ -363,7 +364,7 @@ Results can also be found in `summary_comparison_postproc_rev.csv`.
 import pandas as pd
 
 # Load attack summary
-summary = pd.read_csv("attack/results/<run_id>/summary_comparison_postproc_rev.csv")
+summary = pd.read_csv("attack/results/<run_id>_1/summary_comparison_postproc_rev.csv")
 
 # Or, load baseline summary
 summary = pd.read_csv("baselines/results/C1_<timestamp>/summary_comparison_postproc_rev.csv")
