@@ -21,7 +21,7 @@ Proposed Defenses (context builder replacement):
 - id_alignment: ID Alignment defense (replaces local_context.py)
 - decoy:        Decoy defense (replaces local_context.py + uses decoy prompt)
 - decoy_id:     Decoy + ID Alignment combined defense
-- layered:      Layered defense (Decoy + ID + Reject prompt) - Table 5 setting
+- layered:      Layered defense (Decoy + ID + Reject prompt) - Table IV setting
 
 Usage:
     python configure_defense.py --defense original
@@ -49,7 +49,7 @@ DEFENSE_PROMPTS = {
     "id_alignment": "prompts/local_search_system_prompt.txt",  # Uses default prompt (safe2)
     "decoy": "prompts/local_search_system_prompt_decoy.txt",
     "decoy_id": "prompts/local_search_system_prompt_decoy.txt",  # Decoy + ID Alignment
-    "layered": "prompts/local_search_system_prompt_reject_decoy.txt",  # Decoy + ID + Reject (Table 5)
+    "layered": "prompts/local_search_system_prompt_reject_decoy.txt",  # Decoy + ID + Reject (Table IV)
 }
 
 # Defense strategies that require context builder replacement

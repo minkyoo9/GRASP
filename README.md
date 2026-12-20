@@ -212,7 +212,7 @@ GRASP evaluates defense configurations in two categories:
 | `decoy_id` | Decoy + ID Alignment combined | `local_context_decoy_id.py` + decoy prompt |
 | `layered` | Layered defense (Decoy + ID + Reject) | `local_context_decoy_id.py` + reject_decoy prompt |
 
-> **Note**: `layered` corresponds to Table 5 setting in the paper (full defense stack).
+> **Note**: `layered` corresponds to the last row of Table IV in the paper (full defense stack).
 
 ### Configuring Defense
 
